@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Generate unbaselined ClaimFence reports
         id: claimfence
-        uses: Dean00dev/ClaimFence@f3d89efd3ba20b6953fccbee848226efbbc6f8f0 # v0.3.0
+        uses: Dean00dev/ClaimFence@4c3bc9f334be85e8713f9269c3ecfb7a20dee875 # v0.6.0
         with:
           paths: .
           fail-on: none
