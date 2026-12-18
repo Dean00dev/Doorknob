@@ -38,6 +38,15 @@ class StubProvider implements ModelProvider {
 }
 
 describe("API boundary", () => {
+  it("counts malformed JSON against the API request budget", async () => {
+    const response = await request(createApp(new StubProvider()))
+      .post("/api/interview")
+      .set("Content-Type", "application/json")
+      .send("{");
+    expect(response.status).toBe(400);
+    expect(response.headers.ratelimit).toBeDefined();
+  });
+
   it("discloses the active provider route", async () => {
     const response = await request(createApp(new StubProvider(), { rateLimitEnabled: false })).get("/api/config");
     expect(response.status).toBe(200);

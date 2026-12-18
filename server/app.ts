@@ -1,5 +1,5 @@
 import express, { type ErrorRequestHandler } from "express";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
 import { InterviewReplySchema, InterviewRequestSchema, groundBrief } from "../src/contracts.js";
 import type { ModelProvider } from "./provider.js";
@@ -12,7 +12,6 @@ export function createApp(provider: ModelProvider, options: AppOptions = {}) {
   const app = express();
   app.disable("x-powered-by");
   app.use(helmet());
-  app.use(express.json({ limit: "64kb", strict: true }));
 
   if (options.rateLimitEnabled !== false) {
     app.use(
@@ -25,6 +24,8 @@ export function createApp(provider: ModelProvider, options: AppOptions = {}) {
       }),
     );
   }
+
+  app.use(express.json({ limit: "64kb", strict: true }));
 
   app.get("/api/health", (_request, response) => {
     response.json({ ok: true });
